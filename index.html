@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stamatis' Business Card</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      background: radial-gradient(circle at top, #2a2a2d, #161617);
+      font-family: "Inter", sans-serif;
+      color: #fff;
+    }
+
+    #card {
+      background: #000000;
+      width: 340px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    #card img {
+      border-radius: 0%;
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 20px 0 10px;
+      letter-spacing: 1px;
+    }
+
+    p {
+      margin: 12px 0;
+      font-size: 16px;
+      opacity: 0.9;
+      text-align: left;
+      padding-left: 10%;
+    }
+
+    a {
+      color: #79ffe9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      color: #a3d0ff;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px 0;
+      background: linear-gradient(135deg, #00ffd5, #0051d4);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      font-weight: 600;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+      opacity: 0.9;
+    }
+
+    #promoVideo {
+      width: 100%;
+      margin-top: 16px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      display: block;
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      object-position: top;
+    }
+  </style>
+</head>
+<body>
+  <div id="card">
+    <img src="raflog.JPG" alt="Stamatis Konstadas" />
+    <br>
+    <h1>Stamatis Konstadas</h1>
+    <p>Email : <a href="mailto:sk@rafnar.gr">Contact me</a></p>
+    <p>Phone : <a href="tel:+306972114156">+30 697 211 4156</a></p>
+    <p>Phone : <a href="tel:+306955067202">+30 695 506 7202</a></p>
+    <p>LinkedIn : <a href="https://www.linkedin.com/in/stamatis-konstadas/">Let's connect</a></p>
+    <button onclick="downloadContact()">Add to Contacts</button>
+    <video id="promoVideo" autoplay muted loop playsinline preload="auto">
+      <source src="rafvid.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+  </div>
+
+  <script>
+    function downloadContact() {
+      const vCard = `BEGIN:VCARD
+VERSION:3.0
+FN:Stamatis Konstadas
+EMAIL:sk@rafnar.gr
+TEL:+306955067202
+item1.URL:https://www.linkedin.com/in/stamatis-konstadas/
+item1.X-ABLabel:LinkedIn
+BDAY:19960808
+END:VCARD`;
+
+      const blob = new Blob([vCard], { type: "text/vcard" });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.style.display = "none";
+      a.href = url;
+      a.download = "StamatisContact.vcf";
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
